@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>GesaRuta · Software de gestión para empresas de transporte</title>
     <meta name="description" content="Gestiona las descargas de tacógrafo, las jornadas de los conductores y los documentos de control digitales con GESATD, GESALAB y GesaDeCA.">
-    <meta name="theme-color" content="#08192a">
+    <meta name="theme-color" content="#ffffff">
     <link rel="icon" type="image/png" href="/assets/gesaruta-logo.png">
     <link rel="preload" href="/assets/fonts/hanken-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/styles.css?v=3">
-    <link rel="preload" as="image" href="/assets/truck.webp">
+    <link rel="stylesheet" href="/styles.css?v=4">
+    <link rel="preload" as="image" href="/assets/flota-digital.webp">
   </head>
   <body id="inicio" class="home">
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <header class="mast">
       <div class="wrap bar">
-        <a class="brand" href="/" aria-label="GesaRuta, inicio"><img src="/assets/gesaruta-logo-white.png" alt="GesaRuta" width="996" height="466"></a>
+        <a class="brand" href="/" aria-label="GesaRuta, inicio"><img src="/assets/gesaruta-logo.png" alt="GesaRuta" width="991" height="442"></a>
         <button class="toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menú principal"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg><svg class="icon x" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
         <nav id="nav" aria-label="Principal">
           <details class="products">
@@ -53,14 +53,30 @@
     </header>
     <main id="contenido">
       <section class="hero" aria-labelledby="titular">
-        <img class="scene" src="/assets/truck.webp" alt="" width="1962" height="802" fetchpriority="high">
-        <div class="wrap intro">
+        <div class="wrap hero-grid">
+          <div class="intro">
           <p class="eyebrow">Software para el transporte</p>
-          <h1 id="titular">Tu flota,<br><span>bajo control.</span></h1>
+          <h1 id="titular">Tu flota,<br><span>conectada.</span></h1>
           <p class="lead">Gestiona el tacógrafo, las jornadas de tus conductores y la documentación de cada porte con GesaRuta.</p>
           <div class="actions">
             <a class="btn primary" href="/contacto/?demo=GesaRuta">Solicitar una demo <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
             <button type="button" class="watch" data-open="video"><span><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>Ver GesaDeCA</button>
+          </div>
+          </div>
+          <div class="twin">
+            <img class="mesh" src="/assets/flota-digital.webp" alt="" fetchpriority="high">
+            <a class="readout download" href="#gesatd">
+              <span class="dial"><svg class="icon tach" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19a10 10 0 1 1 16 0ZM12 14l5-6M6 13H5m2-5 1 1m4-4v1m6 7h1M13.5 14.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg></span>
+              <span><small>Tacógrafo digital</small><b data-ready="yes"><i></i> Sincronizado</b><b data-ready="no" hidden><i></i> Revisar</b></span>
+            </a>
+            <a class="readout workday" href="#gesalab">
+              <span><small>Conducción</small><b>7 h 15 min</b></span>
+              <span class="bars" aria-hidden="true"><i style="--h:8"></i><i style="--h:13"></i><i style="--h:22"></i><i style="--h:17"></i><i style="--h:26"></i><i style="--h:19"></i><i style="--h:32"></i><i style="--h:28"></i><i style="--h:38"></i></span>
+            </a>
+            <a class="readout delivery" href="#documentacion">
+              <span class="dial"><svg class="icon docs" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6"/></svg></span>
+              <span><small data-no-translate>DeCA · 0082</small><b data-ready="yes"><svg class="icon check" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg> Entregado</b><b data-ready="no" hidden>En ruta</b></span>
+            </a>
           </div>
         </div>
         <div class="wrap rail" aria-label="Accesos a soluciones">
@@ -71,7 +87,7 @@
       </section>
 
       <section class="wrap section solutions" id="soluciones">
-        <p class="eyebrow">Soluciones</p>
+        <p class="eyebrow">Demo interactiva</p>
         <h2>¿Qué necesitas gestionar?</h2>
         <div class="tabs" aria-label="Elige una solución">
           <a href="#gesatd"><svg class="icon tach" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19a10 10 0 1 1 16 0ZM12 14l5-6M6 13H5m2-5 1 1m4-4v1m6 7h1M13.5 14.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg>Tacógrafo digital</a>
@@ -87,13 +103,21 @@
             <a class="text-link" href="/contacto/?demo=GESATD">Solicitar propuesta <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </div>
           <div class="example">
-            <div class="sample">
+            <div class="sample" lang="es" data-no-translate>
               <div class="sample-head">Estado de las descargas <svg class="icon tach" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19a10 10 0 1 1 16 0ZM12 14l5-6M6 13H5m2-5 1 1m4-4v1m6 7h1M13.5 14.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg></div>
+              <div class="vehicle" role="group" aria-label="Vehículo del ejemplo">
+                <span>Vehículo</span>
+                <button type="button" aria-pressed="true" data-unit="0">01</button>
+                <button type="button" aria-pressed="false" data-unit="1">02</button>
+                <button type="button" aria-pressed="false" data-unit="2">03</button>
+              </div>
               <div class="stat"><strong>24</strong> vehículos <span>22 al día</span></div>
               <div class="meter"><i></i></div>
-              <div class="row"><b>Vehículo 01</b><span>Hoy, 08:15</span><em>Al día</em></div>
-              <div class="row"><b>Vehículo 02</b><span>Hoy, 08:20</span><em>Al día</em></div>
-              <div class="row"><b>Vehículo 03</b><span>Hace 28 días</span><em class="warning">Revisar</em></div>
+              <div class="sample-data" aria-live="polite">
+                <div class="row"><b>Última descarga</b><span data-field="download">Hoy, 08:15</span></div>
+                <div class="row"><b>Fichero</b><span data-field="file">V_01.TGD</span></div>
+                <div class="row"><b>Estado</b><em data-field="status">Al día</em></div>
+              </div>
             </div>
             <small>Ejemplo ilustrativo · GESATD</small>
           </div>
@@ -107,13 +131,22 @@
             <a class="text-link" href="/contacto/?demo=GESALAB">Solicitar propuesta <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </div>
           <div class="example">
-            <div class="sample">
+            <div class="sample" lang="es" data-no-translate>
               <div class="sample-head">Actividad diaria <svg class="icon clock" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2.5"/></svg></div>
-              <div class="stat"><strong>8 h 30</strong> de trabajo efectivo</div>
-              <div class="timeline"></div><div class="ticks"><span>07:00</span><span>12:00</span><span>17:00</span></div>
-              <div class="row"><b>Conducción</b><strong>7 h 15 min</strong></div>
-              <div class="row"><b>Otros trabajos</b><strong>1 h 15 min</strong></div>
-              <div class="row"><b>Disponibilidad y descanso</b><strong>1 h 30 min</strong></div>
+              <div class="vehicle" role="group" aria-label="Vehículo del ejemplo">
+                <span>Vehículo</span>
+                <button type="button" aria-pressed="true" data-unit="0">01</button>
+                <button type="button" aria-pressed="false" data-unit="1">02</button>
+                <button type="button" aria-pressed="false" data-unit="2">03</button>
+              </div>
+              <div class="sample-data" aria-live="polite">
+                <div class="stat"><strong data-field="total">8 h 30</strong> de trabajo efectivo</div>
+                <div class="timeline" aria-hidden="true"></div>
+                <div class="ticks"><span data-field="start">07:00</span><span data-field="end">17:00</span></div>
+                <div class="row"><b>Conducción</b><strong data-field="driving">7 h 15 min</strong></div>
+                <div class="row"><b>Otros trabajos</b><strong data-field="work">1 h 15 min</strong></div>
+                <div class="row"><b>Disponibilidad y descanso</b><strong data-field="idle">1 h 30 min</strong></div>
+              </div>
             </div>
             <small>Ejemplo ilustrativo · GESALAB</small>
           </div>
@@ -127,11 +160,19 @@
             <a class="text-link" href="https://deca.gesaruta.com/deca">Conocer GesaDeCA <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </div>
           <div class="example">
-            <div class="sample">
+            <div class="sample" lang="es" data-no-translate>
               <div class="sample-head">Documento de control <svg class="icon docs" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6"/></svg></div>
-              <div class="row"><b>DeCA · 0082</b><em>Entregado</em></div>
-              <div class="places"><div><small>Origen</small>Santander</div><div><small>Destino</small>Madrid</div></div>
-              <div class="row"><b>Entrega registrada</b><span>16:30 h</span></div>
+              <div class="vehicle" role="group" aria-label="Vehículo del ejemplo">
+                <span>Vehículo</span>
+                <button type="button" aria-pressed="true" data-unit="0">01</button>
+                <button type="button" aria-pressed="false" data-unit="1">02</button>
+                <button type="button" aria-pressed="false" data-unit="2">03</button>
+              </div>
+              <div class="sample-data" aria-live="polite">
+                <div class="row"><b data-field="doc">DeCA · 0082</b><em data-field="state">Entregado</em></div>
+                <div class="places"><div><small>Origen</small><b data-field="origin">Santander</b></div><div><small>Destino</small><b data-field="destination">Madrid</b></div></div>
+                <div class="row"><b data-field="event">Entrega registrada</b><span data-field="time">16:30 h</span></div>
+              </div>
             </div>
             <small>Ejemplo ilustrativo · GesaDeCA</small>
           </div>
@@ -199,6 +240,6 @@
       <p>Por defecto solo utilizamos las necesarias. Si lo aceptas, Google Analytics nos ayudará a conocer el uso de la web. <a href="/legal/#cookies">Política de cookies</a></p>
       <div class="actions"><button class="btn outline" data-choice="necessary">Solo necesarias</button><button class="btn primary" data-choice="all">Aceptar todas</button></div>
     </dialog>
-    <script defer src="/script.js?v=3"></script>
+    <script defer src="/script.js?v=4"></script>
   </body>
 </html>

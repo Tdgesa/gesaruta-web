@@ -28,7 +28,13 @@
     "Acceso clientes":["Client login","Accés clients","Acceso clientes","Bezeroen sarbidea","Área de cliente","Area clienti","Kundenlogin","Espace client"],
     "Software para el transporte":["Transport software","Programari per al transport","Software para o transporte","Garraiorako softwarea","Software para transportes","Software per i trasporti","Transportsoftware","Logiciel de transport"],
     "Tu flota,":["Your fleet,","La teva flota,","A túa frota,","Zure flota,","A sua frota,","La tua flotta,","Ihre Flotte","Votre flotte,"],
-    "bajo control.":["under control.","sota control.","baixo control.","kontrolpean.","sob controlo.","sotto controllo.","im Griff.","sous contrôle."],
+    "conectada.":["connected.","connectada.","conectada.","konektatuta.","ligada.","connessa.","vernetzt.","connectée."],
+    "Revisar":["Review","Revisa","Revisar","Berrikusi","Rever","Verifica","Prüfen","À vérifier"],
+    "En ruta":["On the road","En ruta","En ruta","Bidean","Em trânsito","In viaggio","Unterwegs","En route"],
+    "Sincronizado":["Synced","Sincronitzat","Sincronizado","Sinkronizatuta","Sincronizado","Sincronizzato","Synchronisiert","Synchronisé"],
+    "Entregado":["Delivered","Lliurat","Entregado","Entregatuta","Entregue","Consegnato","Geliefert","Livré"],
+    "Conducción":["Driving","Conducció","Condución","Gidatzea","Condução","Guida","Lenkzeit","Conduite"],
+    "Demo interactiva":["Interactive demo","Demo interactiva","Demo interactiva","Demo interaktiboa","Demo interativa","Demo interattiva","Interaktive Demo","Démo interactive"],
     "Gestiona el tacógrafo, las jornadas de tus conductores y la documentación de cada porte con GesaRuta.":["Manage tachographs, driver hours and documents for every shipment with GesaRuta.","Gestiona el tacògraf, les jornades dels conductors i la documentació de cada transport amb GesaRuta.","Xestiona o tacógrafo, as xornadas dos teus condutores e a documentación de cada porte con GesaRuta.","Kudeatu takografoa, gidarien lanaldiak eta garraio bakoitzaren agiriak GesaRutarekin.","Faça a gestão do tacógrafo, dos horários dos motoristas e dos documentos de cada transporte com a GesaRuta.","Gestisci il tachigrafo, gli orari degli autisti e i documenti di ogni trasporto con GesaRuta.","Verwalten Sie Tachographen, Arbeitszeiten und Transportdokumente mit GesaRuta.","Gérez le tachygraphe, les horaires de vos conducteurs et les documents de chaque transport avec GesaRuta."],
     "Solicitar una demo":["Request a demo","Demana una demo","Solicitar unha demo","Eskatu demo bat","Pedir uma demo","Richiedi una demo","Demo anfragen","Demander une démo"],
     "Ver GesaDeCA":["Watch GesaDeCA","Veure GesaDeCA","Ver GesaDeCA","Ikusi GesaDeCA","Ver GesaDeCA","Guarda GesaDeCA","GesaDeCA ansehen","Voir GesaDeCA"],
@@ -234,6 +240,64 @@
       menu.focus();
     }
   });
+
+  // Three fictional shifts. Blocks are [activity, minutes] in chronological order.
+  // Driving and other work count towards effective working time.
+  const shifts = [
+    {
+      download: 'Hoy, 08:15', file: 'V_01.TGD', status: 'Al día', start: 420,
+      blocks: [['work',30],['driving',240],['idle',45],['driving',195],['work',45],['idle',45]],
+      doc:'DeCA · 0082', state:'Entregado', origin:'Santander', destination:'Madrid',
+      event:'Entrega registrada', time:'16:30 h',
+    },
+    {
+      download: 'Hoy, 08:20', file: 'V_02.TGD', status: 'Al día', start: 465,
+      blocks: [['work',60],['driving',165],['idle',60],['work',30],['driving',180],['work',15]],
+      doc:'DeCA · 0083', state:'Entregado', origin:'Bilbao', destination:'Zaragoza',
+      event:'Entrega registrada', time:'14:15 h',
+    },
+    {
+      download: 'Hace 28 días', file: 'V_03.TGD', status: 'Revisar', start: 390,
+      blocks: [['work',30],['driving',210],['idle',45],['driving',150],['work',30]],
+      doc:'DeCA · 0084', state:'En ruta', origin:'Oviedo', destination:'Vigo',
+      event:'Salida registrada', time:'07:00 h',
+    },
+  ];
+  function selectVehicle(index) {
+    const shift = shifts[index];
+    const totals = { driving:0, work:0, idle:0 };
+    const chart = document.querySelector('.timeline');
+    const duration = m => Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : '');
+    const clock = m => [Math.floor(m / 60), m % 60].map(n => String(n).padStart(2, '0')).join(':');
+    chart.replaceChildren();
+    for (const [activity, minutes] of shift.blocks) {
+      totals[activity] += minutes;
+      const block = document.createElement('span');
+      block.className = activity;
+      block.style.flexGrow = minutes;
+      chart.append(block);
+    }
+    const total = totals.driving + totals.work;
+    const values = {
+      ...shift, total:duration(total), driving:duration(totals.driving), work:duration(totals.work),
+      idle:duration(totals.idle), start:clock(shift.start), end:clock(shift.start + total + totals.idle),
+    };
+    document.querySelectorAll('[data-field]').forEach(field => {
+      field.textContent = values[field.dataset.field];
+      if (field.tagName === 'EM') field.classList.toggle('warning', index === 2);
+    });
+    document.querySelectorAll('[data-unit]').forEach(button => {
+      button.setAttribute('aria-pressed', String(Number(button.dataset.unit) === index));
+    });
+    const display = document.querySelector('.twin');
+    display.querySelector('.workday b').textContent = values.driving;
+    display.querySelector('.delivery small').textContent = values.doc;
+    display.querySelectorAll('[data-ready]').forEach(label => label.hidden = (label.dataset.ready === 'yes') !== (index !== 2));
+  }
+  document.querySelectorAll('[data-unit]').forEach(button => {
+    button.addEventListener('click', () => selectVehicle(Number(button.dataset.unit)));
+  });
+  if (document.querySelector('[data-unit]')) selectVehicle(0);
 
   // Product links are shareable, and all content remains readable without JS.
   const solutions = document.querySelector('.solutions');
