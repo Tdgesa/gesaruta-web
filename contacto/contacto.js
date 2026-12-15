@@ -2,11 +2,14 @@
   const form = document.querySelector('#contact-form');
   const status = document.querySelector('#form-status');
   const legalConsent = document.querySelector('#contact-legal-consent');
-  const privacyDetails = document.querySelector('.privacy-details');
-  if (privacyDetails) {
-    privacyDetails.addEventListener('toggle', () => {
-      privacyDetails.querySelector('summary').textContent = privacyDetails.open ? 'Mostrar menos' : 'Ver más';
-    });
+  form.querySelector('.contact-submit').firstChild.textContent = 'Preparar correo ';
+  form.querySelector('.privacy-details summary').textContent = 'Información sobre protección de datos';
+  const demo = new URLSearchParams(location.search).get('demo');
+  if (['GesaRuta', 'GESATD', 'GESALAB', 'GesaDeCA'].includes(demo)) {
+    const field = form.elements.message;
+    if (!field.value) field.value = demo === 'GesaRuta'
+      ? 'Me gustaría solicitar una demostración de GesaRuta.'
+      : 'Me gustaría recibir una propuesta de ' + demo + ' para mi flota.';
   }
   form.addEventListener('submit', (event) => {
     event.preventDefault();
