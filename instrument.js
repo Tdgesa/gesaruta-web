@@ -171,15 +171,22 @@
     label.setAttribute('aria-pressed',String(target>.55));
     svg.querySelector('.slip').setAttribute('visibility',printed && value>.98?'visible':'hidden');
   }
-  function advance() {
-    frame=0;
-    amount = reduce.matches || Math.abs(target-amount)<.002 ? target : amount+.125*(target-amount);
+  // Use elapsed time so a slow frame rate cannot stretch the assembly.
+  let previousTime=0;
+  function advance(now) {
+    const elapsed=Math.max(0,now-previousTime);
+    previousTime=now;
+    amount=target+(amount-target)*Math.exp(-elapsed/132);
+    if(reduce.matches || Math.abs(target-amount)<.002) amount=target;
     paint(amount);
-    if(amount!==target) frame=requestAnimationFrame(advance);
+    frame=amount===target ? 0 : requestAnimationFrame(advance);
   }
   function seek(value) {
     target=value;
-    if(!frame) frame=requestAnimationFrame(advance);
+    if(!frame) {
+      previousTime=performance.now();
+      frame=requestAnimationFrame(advance);
+    }
   }
   function track() {
     const rect=section.getBoundingClientRect();
