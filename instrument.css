@@ -105,3 +105,10 @@
   .stage{position:static}
   .machine .slip{animation:none!important}
 }
+.touch-keys{display:none}
+@media(max-width:1000px),(pointer:coarse){
+  .joined .touch-keys{display:flex;position:absolute;inset:74% 0 0;align-items:center;justify-content:center;gap:8px}
+  .touch-keys button{min-width:44px;min-height:44px;line-height:1;border:1px solid #c8b7a5;border-radius:8px;background:#fcf8f1;color:var(--ink);font:500 14px IBMPlexMono,monospace}
+  .touch-keys [data-action=open]{min-width:128px;background:var(--ink);color:var(--paper);border-color:transparent}
+  .touch-keys button:active{color:white;background:var(--orange-dark)}
+}

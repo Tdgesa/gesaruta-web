@@ -187,8 +187,9 @@
       if (Math.abs(scrollY-pinned)<85) return;
       pinned=null;
     }
+    if(reduce.matches) {seek(1);return;}
     const mobile=matchMedia('(max-width:760px)').matches;
-    const start=mobile ? Math.min(hero.offsetHeight*.36,innerHeight*.32) : 0;
+    const start=mobile ? Math.min(hero.offsetHeight*.36,innerHeight*.32,246) : 0;
     const range=Math.max(1,rect.height-stage.offsetHeight);
     const next=clamp((-rect.top-start)/range);
     if(next!==target){ printed=false; seek(next); }
@@ -200,6 +201,7 @@
   }
   label.addEventListener('click',()=>manual(target>.55?0:1));
   window.addEventListener('scroll',track,{passive:true});
+  reduce.addEventListener('change',()=>{pinned=null;track();});
   window.addEventListener('resize',track);
   window.addEventListener('load',track,{once:true});
   paint(0);
@@ -221,7 +223,9 @@
     set('slip1','V.0'+(index+1)+'   '+values.start);
     set('slip2','COND.  '+hours(totals.driving));
     set('slip3','OTROS  '+hours(totals.work));
-    status.textContent=['GESATD','GESALAB','GesaDeCA'][current]+' · '+pairs[current][1];
+    const product=['GESATD','GESALAB','GesaDeCA'][current];
+    status.textContent=product+' · '+pairs[current][1];
+    section.querySelector('.touch-keys span').textContent=product;
   }
   document.addEventListener('vehiclechange',e=>{vehicle=e.detail;refresh();});
   function activate(action) {
@@ -246,6 +250,9 @@
     key.addEventListener('keydown',e=>{
       if(e.key==='Enter'||e.key===' '){e.preventDefault();activate(key.dataset.control);}
     });
+  });
+  section.querySelectorAll('.touch-keys button').forEach(key=>{
+    key.addEventListener('click',()=>activate(key.dataset.action));
   });
   section.querySelector('.print-ticket').addEventListener('click',()=>activate('print'));
 })();
